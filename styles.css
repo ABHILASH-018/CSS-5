@@ -1,0 +1,274 @@
+/* Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Wrapper to center the layout on large screens */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header & Nav */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1e293b;
+    letter-spacing: -0.5px;
+}
+
+.nav ul {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav a {
+    color: #64748b;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: #1e293b;
+}
+
+/* Username/login button style */
+.user-btn a {
+    display: inline-block;
+    background-color: #e6f4ff;
+    color: #0095ff;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 16px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.user-btn a:hover {
+    background-color: #d2e9ff;
+}
+
+.user-btn a:active {
+    transform: scale(0.98);
+}
+
+/* Hero Section layout */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: center;
+    flex: 1;
+    padding: 40px 0 80px 0;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    color: #334155;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-title .text-blue {
+    color: #0095ff;
+}
+
+.hero-description {
+    font-size: 18px;
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    max-width: 540px;
+}
+
+/* Primary CTA Button */
+.btn-primary {
+    display: inline-block;
+    background-color: #0095ff;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 18px 36px;
+    border-radius: 20px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 149, 255, 0.2);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0084e0;
+    box-shadow: 0 6px 20px rgba(0, 149, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    width: 480px;
+}
+
+/* Footer layout */
+.footer {
+    padding: 30px 0;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+/* ====================================
+   Responsive Styles / Media Queries
+   ==================================== */
+
+/* Scaled down sizes for smaller laptops and large tablets */
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 38px;
+    }
+    
+    .hero-description {
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+    
+    .hero-image img {
+        width: 380px;
+    }
+}
+
+/* Small tablets / iPad portrait view */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 24px;
+    }
+    
+    .header {
+        padding: 20px 0;
+    }
+    
+    .logo {
+        font-size: 26px;
+    }
+    
+    .nav ul {
+        gap: 20px;
+    }
+    
+    .nav a {
+        font-size: 14px;
+    }
+    
+    .user-btn a {
+        font-size: 14px;
+        padding: 10px 20px;
+        border-radius: 12px;
+    }
+    
+    .hero-section {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 20px;
+        padding: 30px 0 60px 0;
+    }
+    
+    .hero-title {
+        font-size: 32px;
+    }
+    
+    .hero-image img {
+        width: 320px;
+    }
+    
+    .btn-primary {
+        font-size: 14px;
+        padding: 14px 28px;
+        border-radius: 16px;
+    }
+}
+
+/* Mobile phones (576px and down) */
+@media (max-width: 576px) {
+    /* 
+       Issue 1 Fixed: Hide the navigation links entirely on small mobile 
+       screens to avoid overlapping or wrapping issues. 
+    */
+    .nav {
+        display: none;
+    }
+
+    /* 
+       Issue 2 Fixed: Keep logo and username aligned horizontally.
+       By letting the flex direction remain row, we keep them side by side
+       instead of stacking them vertically like before.
+    */
+    .header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 15px 0;
+    }
+    
+    /* Stack the text content and washing machine image vertically */
+    .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+        padding: 20px 0 40px 0;
+    }
+    
+    /* Center align items when stacked on mobile screens */
+    .hero-content {
+        align-items: center;
+    }
+    
+    .hero-title {
+        font-size: 28px;
+    }
+    
+    .hero-image img {
+        width: 280px;
+    }
+}
